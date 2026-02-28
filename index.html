@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Hub | Find the Perfect AI Tool for Every Task</title>
+    <meta name="description" content="Explore our curated directory of the best AI tools to boost your productivity and creativity.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                AI Tools Hub
+            </a>
+            
+            <div class="nav-search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="nav-search" placeholder="Search for AI tools..." class="nav-search-input">
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li class="dropdown">
+                    <a href="#categories">Categories <i class="fas fa-chevron-down text-xs"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#all-tools" onclick="document.getElementById('category-filter').value='AI Writing'; handleFilter();">AI Writing</a></li>
+                        <li><a href="#all-tools" onclick="document.getElementById('category-filter').value='Image Generation'; handleFilter();">Image Generation</a></li>
+                        <li><a href="#all-tools" onclick="document.getElementById('category-filter').value='Video Editing'; handleFilter();">Video Editing</a></li>
+                        <li><a href="#all-tools" onclick="document.getElementById('category-filter').value='Productivity'; handleFilter();">Productivity</a></li>
+                    </ul>
+                </li>
+                <li><a href="#all-tools">New Tools</a></li>
+                <li><a href="#footer">About Us</a></li>
+                <li><a href="#footer">Contact</a></li>
+                <li><a href="#all-tools" class="btn btn-primary nav-btn">Explore Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+            <div class="hero-content">
+                <span class="pill-badge">🌟 The #1 AI Directory for 2026</span>
+                <h1>Find the Perfect <span class="text-gradient">AI Tool</span><br> for Every Task</h1>
+                <p>Explore our curated directory of the best AI tools to boost your productivity and creativity.</p>
+                
+                <form class="hero-search-wrapper" onsubmit="return false;">
+                    <i class="fas fa-search hero-search-icon"></i>
+                    <input type="text" id="hero-search" placeholder="Search by name, category, or use case..." autocomplete="off">
+                    <button type="submit" id="hero-search-btn" class="btn btn-primary">Discover</button>
+                </form>
+                
+                <div class="popular-searches">
+                    <span>Popular:</span>
+                    <span class="tag" onclick="document.getElementById('hero-search').value='ChatGPT'; handleFilter();">ChatGPT</span>
+                    <span class="tag" onclick="document.getElementById('hero-search').value='Image'; handleFilter();">Image Generation</span>
+                    <span class="tag" onclick="document.getElementById('hero-search').value='Video'; handleFilter();">Video Editors</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Tools -->
+        <section class="section featured-section" id="featured">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <h2>Featured Tools</h2>
+                    <p>Hand-picked AI solutions to transform the way you work.</p>
+                </div>
+                <div class="grid" id="featured-grid">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="section categories-section bg-light" id="categories">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <h2>Browse by Category</h2>
+                    <p>Find specialized AI tools tailored to your specific needs.</p>
+                </div>
+                <div class="category-grid">
+                    <div class="cat-card" data-category="AI Writing">
+                        <div class="cat-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                        <h3>AI Writing</h3>
+                        <p>Generate high-quality copy & content instantly.</p>
+                    </div>
+                    <div class="cat-card" data-category="Image Generation">
+                        <div class="cat-icon"><i class="fa-regular fa-image"></i></div>
+                        <h3>Image Generation</h3>
+                        <p>Turn your imagination into stunning visuals.</p>
+                    </div>
+                    <div class="cat-card" data-category="Video Editing">
+                        <div class="cat-icon"><i class="fa-solid fa-video"></i></div>
+                        <h3>Video Editing</h3>
+                        <p>Create and edit professional videos effortlessly.</p>
+                    </div>
+                    <div class="cat-card" data-category="Productivity">
+                        <div class="cat-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>Productivity</h3>
+                        <p>Automate tasks and supercharge your workflow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter -->
+        <section class="section stats-section" id="stats">
+            <div class="section-container">
+                <div class="stats-wrapper">
+                    <div class="stats-header text-center">
+                        <h2>Our Growing Community</h2>
+                        <p>Join thousands of professionals leveraging AI every day.</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fa-solid fa-users stat-icon"></i>
+                            <h3 class="counter" data-target="250000" data-suffix="+">0</h3>
+                            <p>Total Visitors</p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fa-solid fa-cubes stat-icon"></i>
+                            <h3 class="counter" data-target="100" data-suffix="+">0</h3>
+                            <p>AI Tools Listed</p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fa-solid fa-cloud-arrow-down stat-icon"></i>
+                            <h3 class="counter" data-target="1500000" data-suffix="+">0</h3>
+                            <p>Tools Accessed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Tool Listing -->
+        <section class="section all-tools-section" id="all-tools">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Explore All Tools</h2>
+                    <p>Discover the perfect AI companion from our comprehensive database.</p>
+                </div>
+
+                <div class="tools-controls">
+                    <div class="filter-group">
+                        <div class="custom-select">
+                            <i class="fas fa-layer-group"></i>
+                            <select id="category-filter">
+                                <option value="all">All Categories</option>
+                                <!-- Categories populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="custom-select">
+                            <i class="fas fa-tag"></i>
+                            <select id="pricing-filter">
+                                <option value="all">Any Pricing</option>
+                                <option value="Free">Free</option>
+                                <option value="Freemium">Freemium</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sort-group custom-select">
+                        <i class="fas fa-sort-amount-down"></i>
+                        <select id="sort-filter">
+                            <option value="popular">Sort by Popularity</option>
+                            <option value="newest">Sort by Newest</option>
+                            <option value="alphabetical">Name (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="results-info">
+                    <p id="results-count">Showing 40 tools</p>
+                </div>
+
+                <div class="grid" id="tools-grid">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="#" class="logo footer-logo">
+                        <i class="fa-solid fa-microchip"></i>
+                        AI Tools Hub
+                    </a>
+                    <p>Your ultimate directory for discovering, comparing, and mastering the world's best artificial intelligence tools and platforms.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#all-tools">New Tools</a></li>
+                        <li><a href="#footer">About Us</a></li>
+                        <li><a href="#footer">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <p>Stay updated with the latest AI trends.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AI Tools Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
